@@ -37,25 +37,25 @@ const filters: { id: Category; es: string; en: string }[] = [
 
 const projects: ProjectItem[] = [
   {
-    id: "flowhook",
+    id: "Rumbo",
     category: "dev",
-    kind: "dashboard",
+    kind: "booking",
     categoryLabel: {
-      es: "DASHBOARD Y WEBHOOKS EN TIEMPO REAL",
-      en: "REAL-TIME WEBHOOKS & DASHBOARD",
+      es: "BUSCADOR Y RESERVA DE VUELOS",
+      en: "FLIGHT SEARCH & BOOKING",
     },
-    title: "Flowhook",
+    title: "Rumbo",
     subtitle: {
-      es: "Monitor de eventos con Next.js y Supabase",
-      en: "Event monitor built with Next.js & Supabase",
+      es: "Plataforma de exploración y reserva de vuelos con Vite y React",
+      en: "Flight search and booking platform built with Vite & React",
     },
     description: {
-      es: "Panel para inspeccionar, depurar y gestionar webhooks en tiempo real con autenticación, filtros rápidos y arquitectura enfocada en claridad operativa.",
-      en: "Dashboard to inspect, debug and manage real-time webhooks with auth, fast filtering and an operations-first UI.",
+      es: "Aplicación web para buscar, comparar y reservar vuelos de forma rápida e intuitiva, con filtros dinámicos por destino y fechas, y una interfaz moderna enfocada en la experiencia del usuario.",
+      en: "Web application to search, compare, and book flights quickly and intuitively, featuring dynamic destination and date filters with a modern user-focused interface.",
     },
-    tags: ["Next.js", "TypeScript", "Supabase"],
+    tags: ["Vite", "React"],
     surfaceClass: "bg-zinc-950 text-white",
-    badge: "Live events",
+    badge: "Flight Booking",
   },
   {
     id: "barber-studio",

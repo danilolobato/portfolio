@@ -40,6 +40,8 @@ const projects: ProjectItem[] = [
     id: "Rumbo",
     category: "dev",
     kind: "booking",
+    image: "/projects/rumbo.png",
+    liveUrl: "https://rumbo-ten-kappa.vercel.app/",
     categoryLabel: {
       es: "BUSCADOR Y RESERVA DE VUELOS",
       en: "FLIGHT SEARCH & BOOKING",

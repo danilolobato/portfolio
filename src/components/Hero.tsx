@@ -87,7 +87,7 @@ export default function Hero() {
       </div>
 
       {/* Nombre gigante (detrás de la foto): 2 líneas en celular, 1 en escritorio */}
-      <div className="pointer-events-none absolute inset-x-0 top-[17vh] z-0 flex select-none flex-col items-center whitespace-nowrap text-[clamp(3rem,21vw,6rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.04em] md:top-[30vh] md:flex-row md:justify-center md:gap-[0.3em] md:text-[clamp(3rem,10.5vw,12rem)]">
+      <h1 className="pointer-events-none absolute inset-x-0 top-[17vh] z-0 flex select-none flex-col items-center whitespace-nowrap text-[clamp(3rem,21vw,6rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.04em] md:top-[30vh] md:flex-row md:justify-center md:gap-[0.3em] md:text-[clamp(3rem,10.5vw,12rem)]">
         <motion.div style={{ x: leftX }}>
           <motion.div
             initial={{ y: 100, opacity: 0 }}
@@ -107,7 +107,7 @@ export default function Hero() {
             Lobato
           </motion.div>
         </motion.div>
-      </div>
+      </h1>
 
       {/* Resplandor detrás de la silueta */}
       <div className="pointer-events-none absolute left-1/2 top-[18vh] z-10 h-[55vh] w-[70vw] -translate-x-1/2 rounded-full bg-paper/15 blur-[110px] md:w-[38vw]" />

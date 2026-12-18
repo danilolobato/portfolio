@@ -64,7 +64,7 @@ const projects: ProjectItem[] = [
     category: "dev",
     kind: "dashboard",
     image: "/kanban.png",
-    liveUrl: "http://flujotablerokanban.vercel.app/",
+    liveUrl: "https://flujotablerokanban.vercel.app/",
     categoryLabel: {
       es: "TABLERO KANBAN Y GESTIÓN DE TAREAS",
       en: "KANBAN BOARD & TASK MANAGEMENT",
@@ -322,22 +322,53 @@ export default function ProjectsSection() {
     return () => window.clearTimeout(timer);
   }, [isPlaying, hasMultiple, modalOpen, safeIndex, total]);
 
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!modalOpen) return;
+    lastFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setModalOpen(false);
-      if (e.key === "ArrowRight") setActiveIndex((safeIndex + 1) % total);
-      if (e.key === "ArrowLeft") setActiveIndex((safeIndex - 1 + total) % total);
-    };
-    window.addEventListener("keydown", onKeyDown);
-
+    requestAnimationFrame(() => closeButtonRef.current?.focus());
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
+      lastFocusRef.current?.focus();
     };
+  }, [modalOpen]);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setModalOpen(false);
+        return;
+      }
+      if (e.key === "ArrowRight") setActiveIndex((safeIndex + 1) % total);
+      if (e.key === "ArrowLeft") setActiveIndex((safeIndex - 1 + total) % total);
+      if (e.key === "Tab") {
+        const dialog = document.getElementById("project-modal");
+        if (!dialog) return;
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => !el.hasAttribute("disabled"));
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+        if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [modalOpen, safeIndex, total]);
 
   const handleFilterChange = (cat: Category) => {
@@ -600,7 +631,7 @@ export default function ProjectsSection() {
         </div>
 
         {/* Detalle del proyecto activo */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           <motion.div
             key={current.id}
             initial={{ opacity: 0, y: 10 }}
@@ -638,6 +669,10 @@ export default function ProjectsSection() {
                 onClick={() => setModalOpen(false)}
               >
                 <motion.div
+                  id="project-modal"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={current.title}
                   initial={{ opacity: 0, y: 18, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -654,6 +689,7 @@ export default function ProjectsSection() {
                       </h3>
                     </div>
                     <button
+                      ref={closeButtonRef}
                       type="button"
                       onClick={() => setModalOpen(false)}
                       aria-label={t.close}
